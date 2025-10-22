@@ -1,0 +1,60 @@
+cat > ~/ke_luz/templates/alertas.html <<'EOF'
+{% extends "base.html" %}
+
+{% block content %}
+<h2>🚨 Gerenciamento de Alertas</h2>
+
+<div class="card">
+    <h3>Adicionar Alerta</h3>
+    <form action="/alertas_page/add" method="post">
+        <label for="localidade_id">Localidade:</label>
+        <select name="localidade_id" required>
+            {% for loc in localidades %}
+                <option value="{{ loc.id }}">{{ loc.nome }} — {{ loc.distrito.nome }} ({{ loc.distrito.ilha.nome }})</option>
+            {% endfor %}
+        </select>
+
+        <label for="status">Status:</label>
+        <select name="status" required>
+            <option value="Sem energia">Sem energia</option>
+            <option value="Com energia">Com energia</option>
+        </select>
+
+        <button type="submit">Salvar</button>
+    </form>
+</div>
+
+<hr>
+
+<h3>📋 Lista de Alertas</h3>
+<table border="1" cellpadding="6" style="width:100%; border-collapse:collapse;">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Localidade</th>
+            <th>Status</th>
+            <th>Data</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for alerta in alertas %}
+        <tr>
+            <td style="text-align:center;">{{ alerta.id }}</td>
+            <td>{{ alerta.localidade.nome }} — {{ alerta.localidade.distrito.nome }}</td>
+            <td style="text-align:center;">
+                {% if alerta.status == "Sem energia" %}
+                    <span style="color: red; font-weight:600;">{{ alerta.status }}</span>
+                {% else %}
+                    <span style="color: green; font-weight:600;">{{ alerta.status }}</span>
+                {% endif %}
+            </td>
+            <td style="text-align:center;">{{ alerta.data_criacao.strftime('%d/%m/%Y %H:%M') }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="4" style="text-align:center;"><em>Nenhum alerta registado</em></td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+EOF
+

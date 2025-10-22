@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>⚙️ Painel Administrativo</h2>
+
+<p>Aqui você pode cadastrar Ilhas, Distritos e Zonas para o sistema Kê Luz.</p>
+
+<div class="grid">
+    <!-- Cadastro de Ilha -->
+    <div class="card">
+        <h3>🌴 Cadastrar Ilha</h3>
+        <form action="/admin/add_ilha" method="post">
+            <input type="text" name="nome" placeholder="Nome da Ilha" required>
+            <button type="submit">Salvar Ilha</button>
+        </form>
+    </div>
+
+    <!-- Cadastro de Distrito -->
+    <div class="card">
+        <h3>🏙️ Cadastrar Distrito</h3>
+        <form action="/admin/add_distrito" method="post">
+            <input type="text" name="nome" placeholder="Nome do Distrito" required>
+            <select name="ilha_id" required>
+                <option value="">Selecione a Ilha</option>
+                {% for ilha in ilhas %}
+                    <option value="{{ ilha.id }}">{{ ilha.nome }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Salvar Distrito</button>
+        </form>
+    </div>
+
+    <!-- Cadastro de Localidade -->
+    <div class="card">
+        <h3>📍 Cadastrar Localidade</h3>
+        <form action="/admin/add_localidade" method="post">
+            <input type="text" name="nome" placeholder="Nome da Localidade" required>
+            <select name="distrito_id" required>
+                <option value="">Selecione o Distrito</option>
+                {% for distrito in distritos %}
+                    <option value="{{ distrito.id }}">{{ distrito.nome }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Salvar Zona</button>
+        </form>
+    </div>
+</div>
+
+<hr>
+
+<h3>📋 Estrutura Cadastrada</h3>
+
+{% for ilha in ilhas %}
+<div class="card">
+    <h4>{{ ilha.nome }}</h4>
+    <ul>
+        {% for distrito in ilha.distritos %}
+        <li><strong>{{ distrito.nome }}</strong>
+            <ul>
+                {% for Localidade in distrito.zonas %}
+                <li>{{ Localidade.nome }}</li>
+                {% endfor %}
+            </ul>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endfor %}
+
+{% endblock %}

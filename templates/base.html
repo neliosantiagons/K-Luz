@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kê Luz - Painel</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Estilo personalizado -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <!-- Gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Ícone -->
+    <link rel="icon" href="/static/img/logo.png" type="image/png">
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+<!-- Navbar -->
+<header class="bg-green-700 text-white shadow-md fixed w-full top-0 z-50">
+    <div class="container mx-auto px-6 py-7 flex flex-col md:flex-row justify-between items-center">
+        <!-- Logo -->
+        <div class="flex items-center space-x-3 mb-2 md:mb-0">
+            <img src="/static/img/logo.png" alt="STP" class="w-10 h-10 rounded-full border border-white">
+            <h1 class="text-2xl font-extrabold tracking-wide">Kê Luz</h1>
+        </div>
+
+        <!-- Menu -->
+        <nav class="flex space-x-6 text-lg font-semibold">
+            <a href="/" class="hover:text-yellow-300 transition duration-200">Início</a>
+            <a href="/alertas_page" class="hover:text-yellow-300 transition duration-200">Alertas</a>
+            <a href="/admin" class="hover:text-yellow-300 transition duration-200">Admin</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Conteúdo principal -->
+<main class="flex-grow container mx-auto px-6 pt-20 pb-12">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<!-- Rodapé -->
+<footer class="bg-green-700 text-white text-center py-4 mt-auto">
+    <p>🇸🇹 Sistema <strong>Kê Luz</strong> — Monitoramento de Energia em São Tomé e Príncipe</p>
+</footer>
+
+</body>
+</html>

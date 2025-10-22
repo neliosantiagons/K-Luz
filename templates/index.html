@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Cartão de alerta principal -->
+<div class="flex flex-col items-center justify-center h-[30vh] bg-yellow-400 text-center rounded-xl shadow-lg p-6 max-w-md mx-auto mt--10 border-4 border-green-700">
+    <h1 class="text-2xl font-extrabold text-gray-900 mb-4">
+        SEM ENERGIA NA SUA ZONA
+    </h1>
+
+    <!-- Ícone de localização -->
+    <div class="text-red-600 text-5xl mb-6">
+        <i class="fa-solid fa-location-dot"></i>
+    </div>
+
+    <!-- Botão de enviar alerta -->
+    <a href="/alertas_page" 
+       class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition transform hover:scale-105">
+       ENVIAR ALERTA
+    </a>
+</div>
+
+<!-- Font Awesome para ícones -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js" crossorigin="anonymous"></script>
+
+<h2>⚡ Painel Geral de Energia</h2>
+
+<div class="grid">
+    <div class="card">
+        <h3>Status Geral</h3>
+        <p><strong>Ilhas Monitoradas:</strong> 2</p>
+        <p><strong>Distritos:</strong> 7</p>
+        <p><strong>Localidade:</strong> 600</p>
+        <button>Ver Detalhes</button>
+    </div>
+
+    <div class="card">
+        <h3>Mapa de São tomé e Príncipe</h3>
+        <img src="/static/img/Imagem1.jpg" width="100%">
+    </div>
+
+    <div class="card">
+        <h3>Gráfico de Interrupções</h3>
+        <canvas id="graficoLuz"></canvas>
+    </div>
+</div>
+
+<!-- ===================== LISTA DE ALERTAS ===================== -->
+<hr style="margin:40px 0;">
+<h2>📋 Últimos Alertas de Energia</h2>
+
+<table border="1" cellpadding="6" style="width:100%; border-collapse:collapse; margin-top:10px;">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Localidade</th>
+            <th>Status</th>
+            <th>Data</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for alerta in alertas %}
+        <tr>
+            <td style="text-align:center;">{{ alerta.id }}</td>
+            <td>{{ alerta.localidade.nome }} — {{ alerta.localidade.distrito.nome }}</td>
+            <td style="text-align:center;">
+                {% if alerta.status == "Sem energia" %}
+                    <span style="color: red; font-weight:600;">{{ alerta.status }}</span>
+                {% else %}
+                    <span style="color: green; font-weight:600;">{{ alerta.status }}</span>
+                {% endif %}
+            </td>
+            <td style="text-align:center;">{{ alerta.data_criacao.strftime('%d/%m/%Y %H:%M') }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="4" style="text-align:center;"><em>Nenhum alerta registado</em></td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<script>
+const ctx = document.getElementById('graficoLuz');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Água Grande', 'Mé-Zóchi', 'Cantagalo', 'Lembá', 'Lobata', 'Caué', 'Príncipe'],
+        datasets: [{
+            label: 'Interrupções de energia',
+            data: [5, 7, 8, 10, 4, 3, 9],
+            backgroundColor: '#ffcc00'
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false },
+            title: {
+                display: true,
+                text: 'Número de interrupções por distrito'
+            }
+        }
+    }
+});
+</script>
+{% endblock %}
